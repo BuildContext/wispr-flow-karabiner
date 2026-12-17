@@ -14,8 +14,11 @@ Wispr Flow is an Electron app: launching it pops up a main window that steals fo
 | Key | Action |
 | --- | --- |
 | **Hold `F4`** (500 ms) | Silently toggles Wispr Flow on/off, automatically closes its main window (`AXCloseButton`), and restores focus to the previously active app. |
+| **Tap `F4`** (< 500 ms) | Passes through as a regular `F4`, so the key keeps its normal function. |
 | **Tap `F5`** (< 250 ms) | Toggles **Hands-free** mode (sends `⌃⌥F19`). |
 | **Hold `F5`** (≥ 250 ms) | **Push-to-talk** (sends `Right Control` while held). |
+
+Only plain `F4` / `F5` are remapped: combinations with modifiers (e.g. `⌘F4`, `⇧F5`) are left untouched.
 
 ## Installation
 
@@ -36,6 +39,13 @@ cd wispr-flow-karabiner
 ```
 
 Then enable **both** rules in **Karabiner-Elements → Complex Modifications → Add predefined rule**.
+
+## Updating
+
+Karabiner-Elements copies a rule into its own config when you enable it, so replacing `wispr-flow.json` does not change rules that are already enabled. After updating the file (re-run the one-liner or `git pull && ./install.sh`):
+
+1. Open **Karabiner-Elements → Complex Modifications** and **Remove** both existing Wispr Flow rules.
+2. Click **Add predefined rule** and enable both Wispr Flow rules again.
 
 ## Required Setup
 

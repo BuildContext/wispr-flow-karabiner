@@ -2,20 +2,25 @@
   "title": "Wispr Flow: Silent Toggle (F4) & Tap/Hold Dictation (F5)",
   "rules": [
     {
-      "description": "Hold F4 -> Silent Toggle Wispr Flow (auto-close window & restore focus)",
+      "description": "Hold F4 -> Silent Toggle Wispr Flow (auto-close window & restore focus); Tap F4 -> F4",
       "manipulators": [
         {
           "type": "basic",
           "from": {
-            "key_code": "f4",
-            "modifiers": { "optional": ["any"] }
+            "key_code": "f4"
           },
+          "to_if_alone": [
+            {
+              "key_code": "f4"
+            }
+          ],
           "to_if_held_down": [
             {
-              "shell_command": "if /usr/bin/pgrep -xq 'Wispr Flow'; then /usr/bin/osascript -e 'quit app \"Wispr Flow\"'; else APP=$(/usr/bin/osascript -e 'tell application \"System Events\" to get name of first application process whose frontmost is true'); /usr/bin/open -g -j -a 'Wispr Flow'; (for i in 1 2 3 4 5 6 7 8 9 10 11 12; do /bin/sleep 0.4; /usr/bin/osascript -e 'on run argv' -e 'set prevApp to item 1 of argv' -e 'tell application \"System Events\"' -e 'if exists process \"Wispr Flow\" then' -e 'tell process \"Wispr Flow\"' -e 'repeat with w in windows' -e 'try' -e 'click (first button of w whose subrole is \"AXCloseButton\")' -e 'end try' -e 'end repeat' -e 'end tell' -e 'if frontmost of process \"Wispr Flow\" is true then set frontmost of process prevApp to true' -e 'end if' -e 'end tell' -e 'end run' -- \"$APP\" 2>/dev/null; done) & fi"
+              "shell_command": "if /usr/bin/pgrep -fq 'Wispr Flow\\.app/Contents/MacOS/Wispr Flow'; then /usr/bin/osascript -e 'quit app \"Wispr Flow\"'; else APP=$(/usr/bin/osascript -e 'tell application \"System Events\" to get name of first application process whose frontmost is true'); /usr/bin/open -g -j -a 'Wispr Flow'; (for i in 1 2 3 4 5 6 7 8 9 10 11 12; do /bin/sleep 0.4; /usr/bin/osascript -e 'on run argv' -e 'set prevApp to item 1 of argv' -e 'tell application \"System Events\"' -e 'if exists process \"Wispr Flow\" then' -e 'tell process \"Wispr Flow\"' -e 'repeat with w in windows' -e 'try' -e 'click (first button of w whose subrole is \"AXCloseButton\")' -e 'end try' -e 'end repeat' -e 'end tell' -e 'if frontmost of process \"Wispr Flow\" is true then set frontmost of process prevApp to true' -e 'end if' -e 'end tell' -e 'end run' -- \"$APP\" 2>/dev/null; done) & fi"
             }
           ],
           "parameters": {
+            "basic.to_if_alone_timeout_milliseconds": 500,
             "basic.to_if_held_down_threshold_milliseconds": 500
           }
         }
@@ -27,8 +32,7 @@
         {
           "type": "basic",
           "from": {
-            "key_code": "f5",
-            "modifiers": { "optional": ["any"] }
+            "key_code": "f5"
           },
           "to_if_alone": [
             {
