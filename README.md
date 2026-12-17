@@ -47,6 +47,14 @@ Karabiner-Elements copies a rule into its own config when you enable it, so repl
 1. Open **Karabiner-Elements → Complex Modifications** and **Remove** both existing Wispr Flow rules.
 2. Click **Add predefined rule** and enable both Wispr Flow rules again.
 
+### Check for old F4/F5 remaps
+
+If you previously set up F4/F5 by hand, look for leftovers that conflict with this preset:
+
+- **Complex Modifications**: remove any other rules for `f4` / `f5`.
+- **Simple Modifications**: remove any `f4` / `f5` entries. They are applied *before* complex modifications, so the preset never sees the key.
+- **Function Keys**: reset `f4` and `f5` to their defaults. These mappings are applied *after* complex modifications, so an old remap there (e.g. `f4 → f18`, `f5 → right_control`) changes what a tap of `F4` sends and what modifier combos like `⇧F5` become.
+
 ## Required Setup
 
 ### 1. Wispr Flow shortcuts
